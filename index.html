@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSC 98% Study Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6fb;--card:#fff;--tx:#12263f;--mu:#5d6b80;--ac:#0f7f82;--hi:#ffd23f;--ok:#17894f;--bd:#d6dde8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1826;--card:#18243a;--tx:#e8eef8;--mu:#9fb0c8;--ac:#35c2c5;--hi:#ffd23f;--ok:#4cc98a;--bd:#2a3a56}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1826;--card:#18243a;--tx:#e8eef8;--mu:#9fb0c8;--ac:#35c2c5;--hi:#ffd23f;--ok:#4cc98a;--bd:#2a3a56}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;max-width:640px;margin:0 auto;padding:12px 14px 90px}
+h1{font-size:26px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+h2{font-size:19px;margin:18px 0 8px}
+.sub{color:var(--mu);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.big{font-size:44px;font-weight:800;line-height:1;background:linear-gradient(transparent 62%,var(--hi) 62%);display:inline-block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:110px;border:0;background:none;color:var(--mu);font:inherit;font-size:13px;padding:8px 2px;border-radius:8px}
+nav button.on{color:var(--tx);font-weight:800;box-shadow:inset 0 -3px 0 var(--ac)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}
+.task:last-child{border:0}
+.task input{width:22px;height:22px;margin-top:2px;accent-color:var(--ac);flex:none}
+.task.d span{text-decoration:line-through;color:var(--mu)}
+.tm{color:var(--mu);font-size:13px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+label.f{display:block;margin:10px 0 4px;font-weight:600}
+input[type=date],input[type=number],select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ch{padding:8px 0;border-bottom:1px solid var(--bd)}
+.ch .rs{display:flex;gap:6px;margin-top:6px}
+.rb{width:40px;height:36px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.rb.on{background:var(--hi);color:#12263f;border-color:var(--hi);font-weight:800}
+.go{width:100%;padding:14px;margin-top:14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:800;font-size:17px}
+details{margin:8px 0}summary{font-weight:800;padding:8px 0}
+.dl{padding:6px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+a{color:var(--ac)}
+.note{font-size:13px;color:var(--mu)}
+nav button{font-size:12px}
+#log{margin:10px 0}.bub{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;border:1px solid var(--bd);background:var(--card)}
+.bub.u{background:var(--hi);color:#12263f;margin-left:40px;border-color:var(--hi)}.bub.a{margin-right:20px}
+textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+const CH={
+Physics:["Rotational Dynamics","Mechanical Properties of Fluids","Kinetic Theory of Gases & Radiation","Thermodynamics","Oscillations","Superposition of Waves","Wave Optics","Electrostatics","Electromagnetic Induction","Magnetic Materials","Structure of Atoms & Nuclei","Semiconductor Devices"],
+Chemistry:["Solid State","Solutions","Ionic Equilibria","Chemical Thermodynamics","Electrochemistry","Chemical Kinetics","Elements of Groups 16, 17, 18","d and f Block Elements","Coordination Compounds","Halogen Derivatives","Alcohols, Phenols & Ethers","Aldehydes, Ketones & Carboxylic Acids","Amines","Biomolecules","Polymers","Green Chemistry & Nanochemistry"],
+Maths:["Mathematical Logic","Matrices","Trigonometric Functions","Pair of Straight Lines","Vectors","Line & Plane","Linear Programming","Differentiation","Applications of Derivatives","Integration","Definite Integration","Applications of Definite Integration","Differential Equations","Probability Distribution","Binomial Distribution"],
+Biology:["Reproduction in Lower & Higher Plants","Sexual Reproduction in Flowering Plants","Reproduction in Humans","Reproductive Health","Inheritance & Variation","Molecular Basis of Inheritance","Origin & Evolution of Life","Plant Water Relation","Plant Growth & Mineral Nutrition","Respiration & Circulation","Control & Co-ordination","Human Health & Diseases","Enhancement of Food Production","Biotechnology","Organisms & Populations","Biodiversity & Conservation"],
+English:["Writing skills (letter, report, article)","Prose & poetry revision","Grammar & comprehension"]};
+const GUIDE={
+Physics:"Split time 35% theory (derivations, diagrams, definitions) and 65% numericals. Write every derivation once on paper. Solve at least 10 numericals per chapter. Keep a one-page formula sheet with units.",
+Chemistry:"Physical chemistry (Solutions, Electrochemistry, Kinetics, Thermodynamics, Ionic Equilibria) is numerical: practise daily. Organic: draw reaction flowcharts and learn named reactions. Inorganic: make comparison tables and revise them every 3 days.",
+Maths:"Practise, do not just read. Solve on paper for 2 hours daily. Differentiation, Integration, Matrices and Probability are high-scoring: master them first. Write each step neatly, because Board gives step marks.",
+Biology:"Read the Balbharati textbook line by line 2 or 3 times. Practise labelled diagrams, definitions and difference tables. Biology rewards exact textbook wording.",
+English:"One writing task (letter, report, article, notes) every 2 days in the exact Board format. Revise prose and poetry summaries and grammar rules in short blocks."};
+const TIPS={slow:"You run out of time: do every practice paper with a timer and keep 20 minutes to check at the end.",calc:"You make calculation mistakes: write every step, check units and signs, and keep a silly-mistakes list to read daily.",forget:"You forget what you studied: close the book and write from memory, then revise on day 1, day 3 and day 7.",panic:"You panic in exams: start with the easiest question, breathe for 1 minute when stuck, sleep 7 hours and learn nothing new in the last 3 days."};
+const L=["Learn concepts + solve all textbook examples","Solve every exercise problem (write full steps)","Previous-year questions + add errors to mistake notebook"];
+const L2=["Revise concepts + solve exercise problems","Previous-year questions + add errors to mistake notebook"];
+const L3=["Quick revision + previous-year questions"];
+let S={stream:"PCM",exam:"2027-02-10",hours:5,pref:"6:30",r:{},chk:{},done:{},plan:null,tab:"learn"};
+try{const x=localStorage.getItem("hsc98");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("hsc98",JSON.stringify(S))}catch(e){}};
+const K=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const subs=()=>["Physics","Chemistry",S.stream=="PCM"?"Maths":"Biology","English"];
+const fmt=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+function build(){
+  const today=D(K(new Date())),exam=D(S.exam),rev=add(exam,-10),ss=subs();
+  const N=Math.max(2,Math.min(5,Math.floor(S.hours*60/105)));
+  const U={},O={},all=[];let tot=0;
+  ss.forEach(s=>{U[s]=[];CH[s].map((c,i)=>({c,r:S.r[s+i]||3})).sort((a,b)=>a.r-b.r).forEach(x=>{
+    all.push(x.c&&{s,c:x.c,r:x.r});
+    (x.r<=2?L:x.r==3?L2:L3).forEach(t=>U[s].push({s,c:x.c,t}))});tot+=U[s].length});
+  let nd=0;for(let d=new Date(today);d<rev;d=add(d,1))if(d.getDay())nd++;
+  const cap=nd*N;
+  while(tot>cap){const s=ss.slice().sort((a,b)=>U[b].length-U[a].length)[0];let i=U[s].length-1;
+    while(i>0&&U[s][i].c!=U[s][i-1].c)i--;if(i<1)break;U[s].splice(i,1);tot--}
+  ss.forEach(s=>O[s]=U[s].length||1);
+  all.sort((a,b)=>a.r-b.r);let ri=0,mi=0;
+  const [h0,m0]=S.pref.split(":").map(Number);
+  const tl=i=>{const t=h0*60+m0+i*105;return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+  const rv=()=>{const x=all[ri++%all.length];return {s:x.s,c:x.c,t:"Revise + 10 previous-year questions",m:90}};
+  const plan=[];
+  for(let d=new Date(today);d<exam;d=add(d,1)){
+    const tasks=[{s:"All",c:"Formula sheet + flash cards",t:"15-minute quick recall before you start",m:15}];
+    const isRev=d>=rev,dd=Math.round((exam-d)/864e5);
+    if((d.getDay()==0&&!isRev)||(isRev&&dd%2==0)){
+      const s=ss[mi++%ss.length];
+      tasks.push({s,c:"Full mock paper",t:"Write the full paper in 3 hours, strictly timed",m:180},{s,c:"Mistake analysis",t:"Find the reason for every lost mark, update mistake notebook",m:60});
+      if(isRev)tasks.push(rv());
+    }else{
+      const used=[];
+      for(let b=0;b<N;b++){
+        let p=ss.filter(s=>U[s].length&&!used.includes(s)).sort((a,b)=>U[b].length/O[b]-U[a].length/O[a])[0];
+        if(!p)p=ss.filter(s=>U[s].length).sort((a,b)=>U[b].length/O[b]-U[a].length/O[a])[0];
+        if(p&&!isRev){used.push(p);const u=U[p].shift();tasks.push({s:p,c:u.c,t:u.t,m:90})}else tasks.push(rv());
+      }
+    }
+    tasks.forEach((t,i)=>t.at=tl(i));
+    plan.push({k:K(d),dd,rev:isRev,tasks});
+  }
+  S.plan=plan;save();
+}
+const $=s=>document.querySelector(s);
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+function vl(t){if(!t.c||t.s=="All")return "";
+  if(/mock/i.test(t.c))return `<br><a href="https://www.mahahsscboard.in" target="_blank" rel="noopener">Get Board papers</a>`;
+  if(/Mistake/.test(t.c))return "";
+  const q=t.c+" "+t.s+" 12th Maharashtra board";
+  return `<br><a href="${yt(q+" English medium full lecture")}" target="_blank" rel="noopener">Watch lecture (English)</a> · <a href="${yt(q+" Marathi")}" target="_blank" rel="noopener">Marathi</a> · <a href="${yt(q+" important questions numericals")}" target="_blank" rel="noopener">Important questions</a>`}
+function tabs(){const T=[["learn","Study"],["today","Today"],["plan","Plan"],["guide","Guide"],["upd","Updates"],["setup","Setup"]];
+  $("#nav").innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${S.tab==t[0]?"on":""}">${t[1]}</button>`).join("")}
+function today(){
+  if(!S.plan)return `<h1>Welcome</h1><p class="sub">Answer a few questions in Setup and I will build your day-by-day plan.</p><button class="go" data-t="setup">Start setup</button>`;
+  const k=K(new Date()),day=S.plan.find(p=>p.k==k);
+  let tt=0,dn=0;S.plan.forEach(p=>{if(p.k<=k)p.tasks.forEach((_,i)=>{tt++;if(S.done[p.k+"|"+i])dn++})});
+  const pc=tt?Math.round(dn/tt*100):0;
+  const days=Math.max(0,Math.ceil((D(S.exam)-D(k))/864e5));
+  let h=`<h1>${days} days to your exam</h1><p class="sub">${fmt(new Date())}${day&&day.rev?" · Final revision phase: no new topics":""}</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Plan completed so far</b><b>${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div></div>`;
+  if(!day)return h+`<div class="card">No plan for today. Open Setup and rebuild the plan with your exam date.</div>`;
+  h+=`<button class="go" data-t="learn">Start studying now</button><div class="card">`+day.tasks.map((t,i)=>{const on=S.done[k+"|"+i];
+    return `<label class="task ${on?"d":""}"><input type="checkbox" data-d="${k}|${i}" ${on?"checked":""}><span><b>${t.s}</b>${t.c?" · "+t.c:""}<br>${t.t}<br><small class="tm">${t.at} · ${t.m} min</small>${vl(t)}</span></label>`}).join("")+`</div>
+  <p class="note">Take a 15-minute break after every block. Sleep 7 to 8 hours. A missed day is fine: tap Setup and rebuild the plan.</p>`;
+  return h}
+function planV(){
+  if(!S.plan)return today();
+  let h=`<h1>Full plan</h1><p class="sub">Sunday is a full mock paper day. The last 10 days are revision only.</p>`;
+  const k=K(new Date());
+  for(let i=0;i<S.plan.length;i+=7){const w=S.plan.slice(i,i+7),open=w.some(p=>p.k==k);
+    h+=`<details ${open?"open":""}><summary>Week ${i/7+1}: ${fmt(D(w[0].k))} to ${fmt(D(w[w.length-1].k))}</summary>`+
+    w.map(p=>`<div class="dl"><b>${fmt(D(p.k))}</b><br>${p.tasks.slice(1).map(t=>t.s+" · "+(t.c||"")).join("<br>")}</div>`).join("")+`</details>`}
+  return h}
+function guide(){
+  const sp={Physics:"3-4 blocks/week focus",Chemistry:"",Maths:"",Biology:"",English:""};
+  let weak=Object.keys(S.chk).filter(x=>S.chk[x]).map(x=>`<p>${TIPS[x]}</p>`).join("");
+  let h=`<h1>How to study each subject</h1><p class="sub">For 98%, aim for every mark you can reach in each subject: practical, internal and theory.</p>`;
+  if(weak)h+=`<div class="card"><b>Your personal tips</b>${weak}</div>`;
+  const weakCh=[];subs().forEach(s=>CH[s].forEach((c,i)=>{if((S.r[s+i]||3)<=2)weakCh.push(s+": "+c)}));
+  if(weakCh.length)h+=`<div class="card"><b>Your weakest chapters (start here)</b><p>${weakCh.join("<br>")}</p></div>`;
+  subs().forEach(s=>h+=`<div class="card"><b>${s}</b><p>${GUIDE[s]}</p></div>`);
+  h+=`<div class="card"><b>Daily rhythm</b><p>15 min recall, then 3 or 4 study blocks of 90 min with 15 min breaks, then 30 min writing the day's formulas and mistakes from memory. Phone away during blocks.</p></div>
+  <div class="card"><b>Three rules that give marks</b><p>1. Previous-year papers over new books.<br>2. Every wrong answer goes in a mistake notebook and is re-solved after 3 days.<br>3. Write answers in full steps, with diagrams and units.</p></div>`;
+  return h}
+function upd(){return `<h1>Updates and papers</h1><p class="sub">This page cannot fetch live news. Check these official sources every week.</p>
+  <div class="card"><a href="https://www.mahahsscboard.in" target="_blank" rel="noopener">Maharashtra HSC Board (timetable, notices, hall tickets, past papers)</a></div>
+  <div class="card"><a href="https://www.balbharati.in" target="_blank" rel="noopener">Balbharati (textbooks, question banks, syllabus)</a></div>
+  <div class="card"><a href="https://ebalbharati.in" target="_blank" rel="noopener">eBalbharati (free e-textbooks)</a></div>
+  <div class="card"><b>Weekly checklist</b><p>Exam timetable confirmed<br>Practical and internal dates from college<br>Hall ticket and form details correct<br>Paper pattern and marking scheme for each subject<br>Last 5 years of Board papers solved</p></div>
+  <p class="note">Chapter names follow the Balbharati textbooks as I know them. Compare with your own textbook index and fix anything different. Ask Claude in chat for the latest Board news.</p>`}
+function setup(){
+  let h=`<h1>Set up your plan</h1><p class="sub">Answer honestly. The plan gives more time to weak chapters.</p><div class="card"><b>Fastest way: take a placement test</b><p class="note">Set your stream and exam date below first. Then I ask one question per chapter and set your chapter levels for you, about 15 minutes per subject. Your plan rebuilds itself.</p><div class="row">${subs().map(s=>`<button class="chip" data-pt="${s}">${s}</button>`).join("")}</div></div><div class="card">
+  <label class="f">Stream</label><div class="row">${[["PCM","PCM (Maths)"],["PCB","PCB (Biology)"]].map(x=>`<button class="chip ${S.stream==x[0]?"on":""}" data-st="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <label class="f">First exam date (confirm on the Board site)</label><input type="date" id="ex" value="${S.exam}">
+  <label class="f">Study hours per day (without school/college)</label><input type="number" id="hr" min="3" max="10" step="0.5" value="${S.hours}">
+  <label class="f">Best time to start studying</label><div class="row">${[["6:30","Early morning"],["14:00","Afternoon"],["17:00","Evening"]].map(x=>`<button class="chip ${S.pref==x[0]?"on":""}" data-pf="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <label class="f">Which of these happen to you?</label><div class="row">${[["slow","Paper not finished in time"],["calc","Silly calculation mistakes"],["forget","I forget what I studied"],["panic","I panic in tests"]].map(x=>`<button class="chip ${S.chk[x[0]]?"on":""}" data-ck="${x[0]}">${x[1]}</button>`).join("")}</div></div>
+  <h2>Rate each chapter</h2><p class="sub">1 = do not understand, 3 = okay, 5 = confident and scoring well</p>`;
+  subs().forEach(s=>{h+=`<div class="card"><b>${s}</b>`+CH[s].map((c,i)=>{const v=S.r[s+i]||3;
+    return `<div class="ch">${c}<div class="rs">${[1,2,3,4,5].map(n=>`<button class="rb ${v==n?"on":""}" data-k="${s+i}" data-v="${n}">${n}</button>`).join("")}</div></div>`}).join("")+`</div>`});
+  return h+`<button class="go" id="build">Build my plan</button>`}
+let LT={s:null,c:null,lang:"Marathi (keep English technical terms)",m:[],busy:false};
+const P={skip:"skip",stop:"Stop the test now. Give the RATINGS line for all chapters (3 for chapters not tested), then the short summary.",lesson:"Run a full guided lesson on this chapter. Order: 1) one line on why it matters in the Board exam, 2) teach in 4 to 6 small steps: give step 1 only now, then ask me one check question and wait, 3) after the steps give me 5 Board-style questions one at a time, 4) wait for each answer. Start now with step 1.",next:"Go to the next step.",simple:"I did not understand. Explain the last step again in simpler words with a different everyday example.",example:"Give one worked Board-style example for this step.",finish:"Finish the lesson now and ask me nothing more. Write one line exactly like 'SCORE: n/5' (n from 0 to 5 = my understanding judged from my answers in this chat), then my weak points and 3 things to revise.",teach:"Teach me this chapter from the beginning, step by step. Give step 1 only, then check my understanding.",quiz:"Quiz me on this chapter, one Board-style question at a time, starting easy. Wait for my answer.",formula:"Give the key formulas, definitions and important derivations of this chapter, short and exam-ready.",board:"List the most likely Board exam questions from this chapter with marks, then ask me to try the first one."};
+function learn(){
+  if(LT.next){LT.s=null;LT.m=[];LT.next=false}
+  const ss=subs();
+  if(!LT.s||!ss.includes(LT.s)){const k=K(new Date()),d=S.plan&&S.plan.find(p=>p.k==k),t=d&&d.tasks.find((x,i)=>x.c&&x.s!="All"&&!/mock|Mistake/i.test(x.c)&&!S.done[k+"|"+i]);LT.s=t?t.s:ss[0];LT.c=t?t.c:CH[LT.s][0]}
+  if(!CH[LT.s].includes(LT.c))LT.c=CH[LT.s][0];
+  const op=(a,v)=>a.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("");
+  return `<h1>Your lesson</h1><p class="sub">No need to choose: I pick the next block from your plan and teach it step by step.</p>${now()}<details class="card"><summary>Choose a different chapter or language</summary><select id="ls">${op(ss,LT.s)}</select><label class="f"></label><select id="lc">${op(CH[LT.s],LT.c)}</select>
+  <label class="f">Language</label><div class="row">${[["Marathi (keep English technical terms)","Marathi"],["simple English","English"]].map(x=>`<button class="chip ${LT.lang==x[0]?"on":""}" data-lg="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <label class="f">Start with</label><div class="row">${[["teach","Teach me"],["quiz","Quiz me"],["formula","Formulas"],["board","Board questions"]].map(x=>`<button class="chip" data-lp="${x[0]}">${x[1]}</button>`).join("")}</div></details>
+  <div id="log"></div><div class="card"><textarea id="lq" rows="3" placeholder="Type your doubt or your answer here"></textarea><button class="go" id="send">Send</button></div>`}
+function TESTCTX(){return `You are an expert Maharashtra HSC (12th) Science examiner running a placement test for ${LT.s}, English medium. Chapters in order: ${CH[LT.s].map((c,i)=>(i+1)+". "+c).join("; ")}. Ask exactly one short Board-style question (1 to 2 marks, easy to medium) per chapter, in chapter order, one at a time, with no hints and no answers during the test. After each student reply write only a very short Noted and then the next question. If the student says skip, count it as not known. When all questions are done, or the student asks to stop, write one line exactly like 'RATINGS: r1,r2,...' with one number from 1 to 5 for every chapter in order (1 = could not answer, 5 = perfect, 3 if not tested), then name the strongest and weakest chapters briefly. Reply in simple English, plain text only.`}
+function now(){if(LT.test)return `<div class="card"><b>Placement test: ${LT.s}</b><br><small class="tm">One question per chapter. Type your answer. Type skip if you do not know.</small><div class="row" style="margin-top:10px"><button class="chip" data-lp="skip">Skip question</button><button class="chip" data-lp="stop">Stop and rate me</button></div></div>`;const k=K(new Date()),d=S.plan&&S.plan.find(p=>p.k==k),i=d?d.tasks.findIndex(x=>x.s==LT.s&&x.c==LT.c):-1,t=i>=0?d.tasks[i]:null;LT.key=i>=0?k+"|"+i:null;
+  const ctl=LT.m.length?`<div class="row" style="margin-top:10px">${[["next","Next step"],["simple","Explain simpler"],["example","Give an example"],["finish","Finish and score me"]].map(x=>`<button class="chip" data-lp="${x[0]}">${x[1]}</button>`).join("")}</div>`:`<button class="go" data-lp="lesson">Start lesson</button>`;
+  return `<div class="card"><b>${LT.s} · ${LT.c}</b><br><small class="tm">${t?"Today's block: "+t.t:"Chosen by you"}</small>${ctl}</div>`}
+function paint(){const g=$("#log");if(!g)return;g.innerHTML="";LT.m.forEach(x=>{const d=document.createElement("div");d.className="bub "+(x.role=="user"?"u":"a");d.textContent=x.content||"Thinking...";g.appendChild(d)});
+  const l=g.lastElementChild;if(l&&LT.busy)l.scrollIntoView({block:"nearest"})}
+async function ask(text){
+  if(LT.busy||!text.trim())return;
+  const sample=window.claude?await claude.use("sample"):null;
+  LT.m.push({role:"user",content:text});
+  if(!sample){LT.m.push({role:"assistant",content:"The AI tutor works only when this page is opened in Claude while signed in."});return paint()}
+  LT.m.push({role:"assistant",content:""});LT.busy=true;paint();
+  const ctx=LT.test?TESTCTX():`You are an expert, kind tutor for Maharashtra State Board HSC (12th) Science, English medium, helping a student aim for 98%. Current subject: ${LT.s}. Chapter: ${LT.c} (Balbharati syllabus). Reply in ${LT.lang}. Teach in small steps, one idea at a time, with simple examples and Board-exam style. After each step ask one short check question and wait for the student. In quizzes ask one question at a time, say the marks, then check the answer and explain any mistake. Plain text only, no tables, keep replies short. If unsure of a fact, say the student should verify in the textbook.`;
+  const msgs=LT.m.slice(0,-1).map((x,i)=>i==0?{role:"user",content:ctx+"\n\nStudent: "+x.content}:x);
+  try{await sample(msgs,{cache:false,onText:({text})=>{LT.m[LT.m.length-1].content=text;paint()}})}
+  catch(e){LT.m[LT.m.length-1].content=e&&e.code=="not_granted"?"Please allow Claude access when asked, then try again.":"Something went wrong. Wait a minute and try again."}
+  LT.busy=false;
+  const fm=/SCORE:\s*(\d)\s*\/\s*5/.exec(LT.m[LT.m.length-1].content||"");
+  if(LT.fin&&fm){const ix=CH[LT.s].indexOf(LT.c);S.r[LT.s+ix]=Math.max(1,Math.min(5,+fm[1]));if(LT.key)S.done[LT.key]=true;save();LT.m[LT.m.length-1].content+="\n\nSaved: your level for this chapter is now "+S.r[LT.s+ix]+"/5 and this block is ticked. Tap Learn again for the next block.";LT.next=true}
+  LT.fin=false;
+  const lm=LT.m[LT.m.length-1],rm=LT.test&&/RATINGS:\s*([\d,\s]+)/.exec(lm.content||"");
+  if(rm){const a=rm[1].split(",").map(x=>+x.trim()).filter(x=>x>=1&&x<=5);if(a.length==CH[LT.s].length){a.forEach((v,i)=>S.r[LT.s+i]=v);build();lm.content+="\n\nSaved. Your chapter levels are updated and your study plan is rebuilt around them.";LT.test=false;LT.next=true}}
+  paint()}
+document.addEventListener("change",e=>{const t=e.target;if(t.id=="ls"){LT.test=false;LT.s=t.value;LT.c=CH[LT.s][0];LT.m=[];render()}if(t.id=="lc"){LT.c=t.value;LT.m=[];paint()}});
+function render(){tabs();$("#app").innerHTML=({today,learn,plan:planV,guide,upd,setup})[S.tab]();paint();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,input");if(!t)return;
+  if(t.dataset.t&&t.closest("nav,#app")){S.tab=t.dataset.t;save();return render()}
+  if(t.dataset.k){S.r[t.dataset.k]=+t.dataset.v;save();t.parentNode.querySelectorAll(".rb").forEach(b=>b.classList.toggle("on",b==t));return}
+  if(t.dataset.st){S.stream=t.dataset.st;save();const y=scrollY;render();scrollTo(0,y);return}
+  if(t.dataset.pf){S.pref=t.dataset.pf;save();t.parentNode.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b==t));return}
+  if(t.dataset.ck){S.chk[t.dataset.ck]=!S.chk[t.dataset.ck];save();t.classList.toggle("on");return}
+  if(t.dataset.d){S.done[t.dataset.d]=t.checked;save();const y=scrollY;render();scrollTo(0,y);return}
+  if(t.dataset.pt){Object.assign(LT,{s:t.dataset.pt,c:CH[t.dataset.pt][0],m:[],test:true,fin:false,next:false});S.exam=($("#ex")||{}).value||S.exam;S.tab="learn";save();render();ask("Start the placement test. Ask question 1.");return}
+  if(t.dataset.lg){LT.lang=t.dataset.lg;t.parentNode.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b==t));return}
+  if(t.dataset.lp){if(t.dataset.lp=="finish")LT.fin=true;ask(P[t.dataset.lp]);return}
+  if(t.id=="send"){const q=$("#lq");const v=q.value;q.value="";ask(v);return}
+  if(t.id=="build"){S.exam=$("#ex").value||S.exam;S.hours=+$("#hr").value||5;build();S.tab="today";save();render()}
+});
+render();
+</script></body></html>
